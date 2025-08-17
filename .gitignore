@@ -1,0 +1,24 @@
+# Node/Vite
+node_modules/
+dist/
+.vite/
+.cache/
+*.log
+pnpm-debug.log*
+
+# Package managers
+.pnpm-store/
+
+# Env files
+.env
+.env.*
+!.env.example
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+# Testing/coverage
+coverage/
