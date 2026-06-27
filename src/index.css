@@ -2,37 +2,80 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Global polish + custom cursor setup */
-html { scroll-behavior: smooth; }
-body { font-feature-settings: "rlig" 1, "calt" 1; }
-/* Keep system cursor visible */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-surface text-gray-100 font-sans antialiased;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+  ::selection {
+    @apply bg-accent-cyan/30 text-white;
+  }
+}
 
-/* Typing indicator animation */
+@layer components {
+  .glass {
+    @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.06];
+  }
+  .glass-hover {
+    @apply glass transition-all duration-300 hover:bg-white/[0.06] hover:border-white/[0.12] hover:shadow-lg hover:shadow-accent-cyan/5;
+  }
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-cyan via-white to-accent-violet;
+  }
+  .section-container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .chip {
+    @apply px-3 py-1 text-xs font-mono rounded-full border border-white/10 bg-white/[0.04] text-gray-300;
+  }
+}
+
+/* Typing indicator */
 .typing {
-	display: inline-flex;
-	gap: 4px;
+  display: inline-flex;
+  gap: 4px;
 }
 .typing span {
-	width: 6px;
-	height: 6px;
-	border-radius: 9999px;
-	background-color: #9ca3af; /* gray-400 */
-	opacity: 0.3;
-	animation: typing-bounce 1.2s infinite ease-in-out;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: #22d3ee;
+  opacity: 0.3;
+  animation: typing-bounce 1.2s infinite ease-in-out;
 }
 .typing span:nth-child(2) { animation-delay: 0.2s; }
 .typing span:nth-child(3) { animation-delay: 0.4s; }
 
 @keyframes typing-bounce {
-	0%, 80%, 100% { transform: translateY(0); opacity: 0.3; }
-	40% { transform: translateY(-4px); opacity: 1; }
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.3; }
+  40% { transform: translateY(-4px); opacity: 1; }
 }
 
-/* Small motion utility */
 .animate-fade-in-up {
-	animation: fade-in-up 420ms ease both;
+  animation: fade-in-up 0.5s ease both;
 }
 @keyframes fade-in-up {
-	from { opacity: 0; transform: translateY(8px); }
-	to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0a0a0f; }
+::-webkit-scrollbar-thumb { background: #2a2a3a; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3a3a4a; }
+
+/* Reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
 }

@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 export default function CustomCursor() {
   const [pos, setPos] = useState({ x: -100, y: -100 });
   const [trail, setTrail] = useState({ x: -100, y: -100 });
+  const [hovering, setHovering] = useState(false);
 
   useEffect(() => {
     function move(e) {
@@ -15,9 +16,6 @@ export default function CustomCursor() {
     return () => { window.removeEventListener('mousemove', move); clearInterval(id); };
   }, [pos.x, pos.y]);
 
-  // Hide effect on small screens
-  const isSmall = typeof window !== 'undefined' && window.innerWidth < 1024;
-  const [hovering, setHovering] = useState(false);
   useEffect(() => {
     function onOver(e) {
       if (e.target.closest('button, a, input, textarea')) setHovering(true);
@@ -30,11 +28,17 @@ export default function CustomCursor() {
     return () => { window.removeEventListener('mouseover', onOver); window.removeEventListener('mouseout', onOut); };
   }, []);
 
+  const isSmall = typeof window !== 'undefined' && window.innerWidth < 1024;
   if (isSmall) return null;
+
   return (
-    <>
-      {/* Only a subtle trailing glow; keep native cursor visible */}
-      <div style={{ left: trail.x, top: trail.y, transform: 'translate(-50%, -50%) scale(' + (hovering ? 1.2 : 1) + ')' }} className="pointer-events-none fixed z-[59] w-12 h-12 rounded-full bg-black/5 blur-xl transition-transform" />
-    </>
+    <div
+      style={{
+        left: trail.x,
+        top: trail.y,
+        transform: `translate(-50%, -50%) scale(${hovering ? 1.4 : 1})`,
+      }}
+      className="pointer-events-none fixed z-[59] w-8 h-8 rounded-full bg-accent-cyan/20 blur-md transition-transform duration-200"
+    />
   );
 }

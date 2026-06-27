@@ -2,49 +2,58 @@ import React, { useState } from 'react';
 import data from '../data/portfolioData';
 import Header from '../components/Header';
 import Hero from '../components/Hero';
+import About from '../components/About';
+import ExperienceSection from '../components/ExperienceSection';
+import Projects from '../components/Projects';
+import Skills from '../components/Skills';
+import Education from '../components/Education';
+import Contact from '../components/Contact';
 import Footer from '../components/Footer';
+import Background from '../components/effects/Background';
 import CustomCursor from '../components/effects/CustomCursor';
-import TopChat from '../components/TopChat';
+import FloatingChat, { FloatingChatBar } from '../components/FloatingChat';
 
 export default function Home() {
+  const [chatOpen, setChatOpen] = useState(false);
   const [query, setQuery] = useState('');
-  // No pre-selected chip on Home. We'll highlight none until user clicks.
-  const [active, setActive] = useState(null);
 
-  const goToChat = () => { window.location.hash = '#/chat'; };
-
-  // Open Chat directly on Experience section
-  const goToExperience = () => {
-    redirectWithPrompt('Show me your experience');
-  };
-
-  function redirectWithPrompt(q) {
-    if (q?.trim()) sessionStorage.setItem('prefill', q.trim());
-    goToChat();
+  function openChat() {
+    window.location.hash = '#/chat';
   }
 
-  function handleAsk(q) { redirectWithPrompt(q); }
-
-  function onAskIntent(intent) {
-    const prompts = {
-      about: 'Tell me about yourself',
-      experience: 'Show me your experience',
-      projects: 'Show me your projects',
-      skills: 'What skills do you have?',
-      contact: 'How can I contact you?',
-    };
-    setActive(intent);
-    redirectWithPrompt(prompts[intent] || intent);
+  function handleQuickAsk(q) {
+    if (q?.trim()) sessionStorage.setItem('prefill', q.trim());
+    openChat();
   }
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 font-sans antialiased pb-28">
+    <div className="min-h-screen bg-surface text-gray-100 relative">
+      <Background />
       <CustomCursor />
-      <Header data={data} goToExperience={goToExperience} />
-      <Hero data={data} avatarStyle={{}} goToExperience={goToExperience} />
-      <Footer />
-      {/* Bottom chat CTA to jump into Chat page */}
-      <TopChat query={query} setQuery={setQuery} handleAsk={handleAsk} active={active} onAskIntent={onAskIntent} />
+      <Header data={data} onOpenChat={openChat} />
+
+      <main>
+        <Hero data={data} />
+        <About data={data} />
+        <ExperienceSection experiences={data.experiences} />
+        <Projects projects={data.projects} />
+        <Skills skills={data.skills} />
+        <Education data={data} />
+        <Contact data={data} />
+      </main>
+
+      <Footer data={data} />
+
+      {chatOpen ? (
+        <FloatingChatBar
+          query={query}
+          setQuery={setQuery}
+          handleAsk={handleQuickAsk}
+          onClose={() => setChatOpen(false)}
+        />
+      ) : (
+        <FloatingChat onOpenChat={() => setChatOpen(true)} />
+      )}
     </div>
   );
 }
