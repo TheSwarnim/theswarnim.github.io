@@ -8,11 +8,11 @@
     scroll-padding-top: 5rem;
   }
   body {
-    @apply bg-surface text-gray-100 font-sans antialiased;
+    @apply bg-surface text-zinc-100 font-sans antialiased;
     font-feature-settings: 'rlig' 1, 'calt' 1;
   }
   ::selection {
-    @apply bg-accent-cyan/30 text-white;
+    @apply bg-accent/30 text-white;
   }
 }
 
@@ -20,62 +20,88 @@
   .glass {
     @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.06];
   }
-  .glass-hover {
-    @apply glass transition-all duration-300 hover:bg-white/[0.06] hover:border-white/[0.12] hover:shadow-lg hover:shadow-accent-cyan/5;
+  .surface {
+    @apply bg-white/[0.03] border border-white/[0.06];
   }
-  .gradient-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-cyan via-white to-accent-violet;
+  .surface-hover {
+    @apply surface transition-all duration-300 hover:bg-white/[0.055] hover:border-white/[0.12];
   }
   .section-container {
     @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
   }
   .chip {
-    @apply px-3 py-1 text-xs font-mono rounded-full border border-white/10 bg-white/[0.04] text-gray-300;
+    @apply px-3 py-1 text-xs font-mono rounded-full border border-white/10 bg-white/[0.04] text-zinc-300;
   }
 }
 
-/* Typing indicator */
-.typing {
-  display: inline-flex;
-  gap: 4px;
+/* Markdown article body */
+.prose-blog {
+  @apply text-zinc-300 leading-relaxed text-base sm:text-[1.05rem];
 }
-.typing span {
-  width: 6px;
-  height: 6px;
-  border-radius: 9999px;
-  background-color: #22d3ee;
-  opacity: 0.3;
-  animation: typing-bounce 1.2s infinite ease-in-out;
+.prose-blog h2 {
+  @apply font-display text-2xl sm:text-3xl font-bold text-white mt-12 mb-4 tracking-tight;
 }
-.typing span:nth-child(2) { animation-delay: 0.2s; }
-.typing span:nth-child(3) { animation-delay: 0.4s; }
-
-@keyframes typing-bounce {
-  0%, 80%, 100% { transform: translateY(0); opacity: 0.3; }
-  40% { transform: translateY(-4px); opacity: 1; }
+.prose-blog h3 {
+  @apply font-display text-xl font-semibold text-white mt-8 mb-3;
 }
-
-.animate-fade-in-up {
-  animation: fade-in-up 0.5s ease both;
+.prose-blog p {
+  @apply mb-5;
 }
-@keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
+.prose-blog ul {
+  @apply list-disc pl-5 mb-5 space-y-2;
+}
+.prose-blog ol {
+  @apply list-decimal pl-5 mb-5 space-y-2;
+}
+.prose-blog li {
+  @apply text-zinc-300;
+}
+.prose-blog a {
+  @apply text-accent underline underline-offset-4 hover:text-white transition-colors;
+}
+.prose-blog code {
+  @apply font-mono text-[0.9em] text-sky-300 bg-white/[0.06] px-1.5 py-0.5 rounded;
+}
+.prose-blog pre {
+  @apply bg-surface-raised border border-white/[0.06] rounded-xl p-4 overflow-x-auto mb-6;
+}
+.prose-blog pre code {
+  @apply bg-transparent p-0 text-zinc-300;
+}
+.prose-blog blockquote {
+  @apply border-l-2 border-accent/50 pl-4 italic text-zinc-400 my-6;
+}
+.prose-blog strong {
+  @apply text-white font-semibold;
+}
+.prose-blog hr {
+  @apply border-white/[0.08] my-10;
+}
+.prose-blog .blog-figure {
+  @apply my-8 rounded-xl overflow-hidden border border-white/[0.06] bg-surface-raised;
+}
+.prose-blog .blog-figure img {
+  @apply w-full h-auto block;
+}
+.prose-blog .blog-figure figcaption {
+  @apply px-4 py-3 text-sm text-zinc-500 border-t border-white/[0.06];
+}
+.prose-blog h2,
+.prose-blog h3 {
+  scroll-margin-top: 5.5rem;
 }
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #0a0a0f; }
-::-webkit-scrollbar-thumb { background: #2a2a3a; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #3a3a4a; }
+::-webkit-scrollbar-track { background: #08080c; }
+::-webkit-scrollbar-thumb { background: #2a2a32; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3a3a44; }
 
-/* Reveal on scroll */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

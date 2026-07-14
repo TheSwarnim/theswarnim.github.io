@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-07-14T02:48:17.803Z",
+  "posts": [
+    {
+      "slug": "cutting-observability-cost-without-losing-the-signal",
+      "title": "Cutting observability cost without losing the signal",
+      "description": "Lessons from migrating a high-cardinality metrics stack — what actually moved the bill, and what we refused to trade away.",
+      "date": "2026-07-10",
+      "updated": "2026-07-10",
+      "tags": [
+        "observability",
+        "sre",
+        "kubernetes"
+      ],
+      "hero": "/blog/heroes/inference.svg",
+      "author": "Swarnim Pratap Singh",
+      "readingTime": 2
+    }
+  ]
+}

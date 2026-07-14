@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#08080c"/>
+  <defs>
+    <radialGradient id="g2" cx="70%" cy="30%" r="45%">
+      <stop offset="0%" stop-color="#5E6AD2" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#08080c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#g2)"/>
+  <rect x="180" y="180" width="200" height="120" rx="16" stroke="#5E6AD2" stroke-opacity="0.6" fill="#5E6AD2" fill-opacity="0.08"/>
+  <rect x="500" y="240" width="200" height="120" rx="16" stroke="#8B93E8" stroke-opacity="0.6" fill="#8B93E8" fill-opacity="0.08"/>
+  <rect x="820" y="180" width="200" height="120" rx="16" stroke="#5E6AD2" stroke-opacity="0.6" fill="#5E6AD2" fill-opacity="0.08"/>
+  <path d="M380 240 H500 M700 300 H820" stroke="#5E6AD2" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="6 6"/>
+  <text x="80" y="560" fill="#EDEDEF" font-family="ui-monospace,monospace" font-size="28" letter-spacing="4">AGENTS</text>
+</svg>

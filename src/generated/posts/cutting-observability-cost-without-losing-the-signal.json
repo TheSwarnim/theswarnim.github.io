@@ -1,0 +1,44 @@
+{
+  "slug": "cutting-observability-cost-without-losing-the-signal",
+  "title": "Cutting observability cost without losing the signal",
+  "description": "Lessons from migrating a high-cardinality metrics stack — what actually moved the bill, and what we refused to trade away.",
+  "date": "2026-07-10",
+  "updated": "2026-07-10",
+  "tags": [
+    "observability",
+    "sre",
+    "kubernetes"
+  ],
+  "hero": "/blog/heroes/inference.svg",
+  "author": "Swarnim Pratap Singh",
+  "draft": false,
+  "readingTime": 2,
+  "toc": [
+    {
+      "level": 2,
+      "text": "Start with who consumes the data",
+      "id": "start-with-who-consumes-the-data"
+    },
+    {
+      "level": 2,
+      "text": "Cardinality is the cost lever",
+      "id": "cardinality-is-the-cost-lever"
+    },
+    {
+      "level": 2,
+      "text": "Migrate for coverage, then for cost",
+      "id": "migrate-for-coverage-then-for-cost"
+    },
+    {
+      "level": 2,
+      "text": "Treat alerts as product",
+      "id": "treat-alerts-as-product"
+    },
+    {
+      "level": 2,
+      "text": "What I would do again",
+      "id": "what-i-would-do-again"
+    }
+  ],
+  "html": "<p>At fintech scale, metrics platforms quietly become one of the most expensive parts of the stack. The bill grows with cardinality, not with &quot;how many dashboards look busy.&quot;</p>\n<p>This is a short write-up of what mattered when we moved a high-scale metrics platform toward VictoriaMetrics — without giving up the alerts and SLOs people actually relied on.</p>\n<h2 id=\"start-with-who-consumes-the-data\">Start with who consumes the data</h2>\n<p>Before any storage swap, map the real consumers: on-call pages, SLO burn alerts, capacity planning, and a few product dashboards that leadership trusts. Everything else is negotiable.</p>\n<p>If a series has no owner and no pager, it is a candidate for deletion — not migration.</p>\n<h2 id=\"cardinality-is-the-cost-lever\">Cardinality is the cost lever</h2>\n<p>Storage engines differ, but high-cardinality labels are what explode series count. Audit label keys that encode user IDs, request paths, or other unbounded values. Cap or drop them at scrape time, then measure again.</p>\n<p>A cheaper engine on the same unbounded labels only delays the next invoice.</p>\n<h2 id=\"migrate-for-coverage-then-for-cost\">Migrate for coverage, then for cost</h2>\n<p>The sequence that worked:</p>\n<ol>\n<li>Dual-write or shadow long enough to compare alert parity.</li>\n<li>Prove Paging and SLO burn rates match on the new stack.</li>\n<li>Cut the old path only after on-call has lived on the new one.</li>\n</ol>\n<p>Cost wins stick when reliability does not regress on week one.</p>\n<h2 id=\"treat-alerts-as-product\">Treat alerts as product</h2>\n<p>Natural-language alert helpers and reusable PromQL templates helped teams write fewer bad alerts — which is also a cost and noise win. Cheaper metrics with noisier pages is not a win.</p>\n<h2 id=\"what-i-would-do-again\">What I would do again</h2>\n<ul>\n<li>Delete unused series before optimizing storage.</li>\n<li>Put a clear owner on every critical alert.</li>\n<li>Measure before/after on <strong>alert fidelity</strong>, not only on bill size.</li>\n</ul>\n<p>If you are staring at a similar migration, optimize for the pager first. The invoice follows.</p>\n"
+}

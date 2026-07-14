@@ -1,46 +1,41 @@
 # Portfolio
 
-Modern React + Vite + Tailwind portfolio with a chat-like experience.
+Personal site for Swarnim Pratap Singh — React + Vite + Tailwind + Motion.
 
-## Local dev
+Live: [https://theswarnim.github.io](https://theswarnim.github.io)
 
-```bash
-pnpm install
-pnpm dev
-```
-
-## Build
+## Commands (`make help`)
 
 ```bash
-pnpm build
+make setup                         # first clone: install + blog + check
+make dev                           # local server (Markdown auto-reloads)
+make new TITLE="My post title"     # scaffold a draft post
+make check                         # verify project is build-ready
+make build                         # production build → dist/
+make publish                       # verify only (does NOT push)
+make ship MSG="Add blog post"      # commit + push → GitHub Pages deploy
 ```
 
-## Deploy to GitHub Pages (recommended)
+Full list: `make help`.
 
-This repo includes a GitHub Actions workflow at `.github/workflows/deploy.yml` that builds and deploys to GitHub Pages.
+## Blog
 
-### Steps
-1. Push to the `main` branch.
-2. In GitHub → Settings → Pages, set Source to "GitHub Actions".
-3. The workflow publishes `dist/` to Pages.
+```bash
+make new TITLE="My post title"     # creates content/blog/<slug>.md + images folder
+# edit the file, set draft: false
+# with make dev running, save = auto reload
+make ship MSG="Add post about X"   # build, commit, push (goes live)
+```
 
-### Custom domain
-- `public/CNAME` contains `theswarnim.com`. After the first deploy:
-  - In repo Settings → Pages → Custom domain: enter `theswarnim.com` and save.
-  - Add DNS records at your domain provider:
-    - A records (apex):
-      - `@` → `185.199.108.153`
-      - `@` → `185.199.109.153`
-      - `@` → `185.199.110.153`
-      - `@` → `185.199.111.153`
-    - Optional CNAME for `www`:
-      - `www` → `theswarnim.github.io`
-  - Wait for DNS to propagate, then enable HTTPS in Pages settings if not auto-enabled.
+Details: [`content/blog/README.md`](content/blog/README.md)
 
-### SEO/static files
-- `public/robots.txt` allows crawling and points to the sitemap.
-- `public/sitemap.xml` lists the Home and Chat routes.
+Routes: `/#/blog`, `/#/blog/<slug>`.
 
-## Notes
-- Router uses hash-based navigation (`#/chat`) to avoid 404s on Pages.
-- Avatar asset is bundled via import so production path is handled.
+## Deploy
+
+Pushing to `main` runs GitHub Actions → GitHub Pages.
+
+- Or: `make ship MSG="…"` (local verify + commit + push)
+- Or: `make publish` then push yourself
+
+Site: `https://theswarnim.github.io`

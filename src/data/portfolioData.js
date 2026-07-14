@@ -205,20 +205,4 @@ const data = {
   ],
 };
 
-export const knowledgeBase = [
-  { q: ['coin', 'coindcx', 'onboard', 'kyc', 'auth', 'crypto', 'web3'], a: data.experiences[0] },
-  { q: ['cred', 'alert', 'prometheus', 'monitoring', 'promtool', 'sre', 'victoria', 'pulumi', 'eks'], a: data.experiences[1] },
-  { q: ['groww', 'mutual', 'kafka', 'batch', 'spring', 'fintech'], a: data.experiences[3] },
-  { q: ['octaflyte', 'drone', 'flask', 'celery'], a: data.experiences[4] },
-  { q: ['b-ride', 'blockchain', 'ride', 'dapp'], a: data.projects[3] },
-  { q: ['plant', 'plantai', 'crop', 'farmer', 'disease'], a: data.projects[4] },
-  { q: ['ai', 'research', 'cuda', 'deep', 'neural', 'ml', 'pytorch'], a: {
-    company: 'AI/ML Exploration', role: 'Applied Research', period: 'Ongoing', location: 'Personal', bullets: [
-      'DeepLearning.AI certified in Neural Networks and Hyperparameter Optimization.',
-      'Contributing to open-source AI: llama.cpp, zerolang, and related projects.',
-      'Exploring inference optimization, CUDA kernels, and model compression techniques.',
-    ],
-  }},
-];
-
 export default data;

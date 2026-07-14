@@ -1,14 +1,15 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import blogWatchPlugin from './scripts/vite-blog-plugin.mjs';
 
-// https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
-  // For GitHub Pages user site (theswarnim.github.io), keep base as '/'.
+  plugins: [react(), blogWatchPlugin()],
+  // GitHub Pages user site
   base: '/',
-  // esbuild: {
-  //   loader: {
-  //     '.js': 'jsx',
-  //   },
-  // },
-})
+  server: {
+    watch: {
+      // Ensure content outside src/ is watched on some macOS setups
+      ignored: ['**/node_modules/**', '**/dist/**', '**/src/generated/**'],
+    },
+  },
+});

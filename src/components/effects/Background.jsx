@@ -2,12 +2,19 @@ import React from 'react';
 
 export default function Background() {
   return (
-    <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-      <div className="absolute inset-0 bg-grid-pattern bg-grid opacity-40" />
-      <div className="absolute top-[-20%] left-[-10%] w-[60vw] h-[60vw] rounded-full bg-accent-cyan/[0.07] blur-[120px] animate-aurora" />
-      <div className="absolute bottom-[-15%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-accent-violet/[0.06] blur-[100px] animate-aurora" style={{ animationDelay: '-4s' }} />
-      <div className="absolute top-[40%] left-[50%] w-[30vw] h-[30vw] rounded-full bg-accent-amber/[0.04] blur-[80px] animate-pulse-glow" />
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-surface/50 to-surface" />
+    <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden>
+      <div className="absolute inset-0 bg-surface" />
+      <div
+        className="absolute inset-0 opacity-40"
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px)',
+          backgroundSize: '64px 64px',
+        }}
+      />
+      <div className="absolute top-[-25%] left-[-15%] w-[55vw] h-[55vw] rounded-full bg-accent/[0.07] blur-[110px]" />
+      <div className="absolute bottom-[-20%] right-[-10%] w-[45vw] h-[45vw] rounded-full bg-white/[0.03] blur-[100px]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-surface/90" />
     </div>
   );
 }
